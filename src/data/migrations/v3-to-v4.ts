@@ -265,15 +265,31 @@ export const V3_TO_V4_RULES: MigrationRule[] = [
     category: 'components',
     component: 'VContainer',
     detect: {
-      grep: ['v-container', 'fill-height'],
-      files: ['**/*.vue'],
+      grep: ['v-container', 'fill-height', '$container-max-widths'],
+      files: ['**/*.vue', '**/*.scss', '**/*.sass'],
     },
     replace: [
       { from: 'class="fill-height"', to: 'class="fill-height d-flex align-center flex-wrap"', note: 'Only when you relied on vertical centering' },
     ],
     docs: `${DOCS_BASE}#vcontainer`,
-    description: 'fill-height on VContainer no longer centers content vertically. Max widths also rounded down to the nearest 100px.',
-    migration: 'Add d-flex align-center flex-wrap when you need the old centering. Review container widths at md/lg/xl/xxl.',
+    description: 'fill-height on VContainer no longer centers content vertically. $container-max-widths round down to the nearest 100px: md 900→700, lg 1200→1000, xl 1800→1400, xxl 2400→2000.',
+    migration: 'Add d-flex align-center flex-wrap when you need the old centering. Review container widths at md/lg/xl/xxl, or set $container-max-widths yourself.',
+  },
+
+  {
+    id: 'v4/date-picker-range',
+    title: 'VDatePicker range emits endpoints only',
+    severity: 'medium',
+    category: 'components',
+    component: 'VDatePicker',
+    detect: {
+      grep: ['multiple="range"', 'multiple=\'range\'', ':multiple="\'range\'"', 'v-date-picker'],
+      files: ['**/*.vue'],
+    },
+    replace: [],
+    docs: `${DOCS_BASE}#vdatepicker`,
+    description: 'multiple="range" emits only the start and end dates. Vuetify 3 emitted every day in the interval.',
+    migration: 'Where the full day list is required, expand [start, end] with eachDayOfInterval or an equivalent. Leave the prop as-is.',
   },
 
   {
@@ -420,6 +436,28 @@ export const V3_TO_V4_RULES: MigrationRule[] = [
   },
 
   {
+    id: 'v4/css-reset',
+    title: 'CSS reset mostly removed',
+    severity: 'high',
+    category: 'styles',
+    detect: {
+      grep: ['<h1', '<h2', '<h3', '<h4', '<h5', '<h6', '<button', '<input', '<select'],
+      files: ['**/*.vue', '**/*.html'],
+    },
+    replace: [],
+    revert: {
+      snippet: `@layer vuetify-core.reset {
+  ul, ol, figure, details, summary { padding: 0; margin: 0; }
+  h1, h2, h3, h4, h5, h6, p { margin: 0; }
+}`,
+      description: 'Restore heading and list margin/padding. Place the style block after the Vuetify stylesheet.',
+    },
+    docs: `${DOCS_BASE}#css-reset`,
+    description: 'The global * { padding: 0; margin: 0 } reset is gone. Headings and paragraphs keep browser margins. button, input, and select keep native borders and backgrounds.',
+    migration: 'Review headings, lists, and form controls. Apply the revert snippet, or a fuller reset, inside @layer vuetify-core.reset after Vuetify\'s stylesheet.',
+  },
+
+  {
     id: 'v4/style-entry-points',
     title: 'Precompiled style entry points',
     severity: 'low',
@@ -457,6 +495,27 @@ export const V3_TO_V4_RULES: MigrationRule[] = [
     docs: `${DOCS_BASE}#themes`,
     description: 'Default theme is system (OS preference) instead of light.',
     migration: 'Set theme.defaultTheme to light if the app must stay light.',
+  },
+
+  {
+    id: 'v4/theme-transparency',
+    title: 'Theme colors support transparency',
+    severity: 'medium',
+    category: 'theme',
+    detect: {
+      grep: ['rgba(var(--v-theme-'],
+      files: ['**/*.vue', '**/*.scss', '**/*.css'],
+    },
+    replace: [
+      {
+        from: 'rgba(var(--v-theme-color), 0.8)',
+        to: 'color-mix(in srgb, rgb(var(--v-theme-color)) 80%, transparent)',
+        note: 'Example for 80% alpha. rgb(var(--v-theme-color)) still works. Do not keep rgba(var(--v-theme-*), <alpha>) once the color itself is translucent.',
+      },
+    ],
+    docs: `${DOCS_BASE}#themes`,
+    description: 'Theme colors can now include an alpha channel. rgb(var(--v-theme-color)) is unchanged. rgba(var(--v-theme-color), <alpha>) is wrong for a color that is already translucent.',
+    migration: 'Replace rgba(var(--v-theme-*), <alpha>) with color-mix(in srgb, rgb(var(--v-theme-*)) <percent>%, transparent) or rgb(from rgb(var(--v-theme-*)) / <alpha>).',
   },
 
   {

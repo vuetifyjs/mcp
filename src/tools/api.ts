@@ -73,7 +73,7 @@ export async function registerApiTools (server: McpServer) {
     'get_vuetify_api_by_version',
     'Download and cache Vuetify API types by version',
     {
-      version: z.string().default('latest').describe('The version of Vuetify to retrieve API types for, e.g., "latest" or "3.0.0"'),
+      version: z.string().default('latest').describe('The version of Vuetify to retrieve API types for, e.g., "latest" or "4.4.2"'),
     },
     {
       title: 'Get Vuetify API by version',
@@ -98,7 +98,7 @@ export async function registerApiTools (server: McpServer) {
     'Return the API list for a Vuetify component',
     {
       componentName: z.string().describe('The name of a Vuetify component, available options here: https://vuetifyjs.com/components/all/'),
-      version: z.string().default('latest').describe('The version of Vuetify to retrieve API types for, e.g., "latest" or "3.0.0"'),
+      version: z.string().default('latest').describe('The version of Vuetify to retrieve API types for, e.g., "latest" or "4.4.2"'),
     },
     {
       title: 'Get component API by version',
@@ -137,7 +137,7 @@ export async function registerApiTools (server: McpServer) {
     'Return the API information for a Vuetify directive',
     {
       directiveName: z.string().describe('The name of a Vuetify directive, e.g., "v-ripple" or "ripple"'),
-      version: z.string().default('latest').describe('The version of Vuetify to retrieve API types for, e.g., "latest" or "3.0.0"'),
+      version: z.string().default('latest').describe('The version of Vuetify to retrieve API types for, e.g., "latest" or "4.4.2"'),
     },
     {
       title: 'Get directive API by version',
