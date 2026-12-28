@@ -5,7 +5,7 @@ import { startHttpServer } from './http.js'
 import { ONE_TOOL_NAMES } from '#tools/one/names'
 
 const headers = {
-  Accept: 'application/json, text/event-stream',
+  'Accept': 'application/json, text/event-stream',
   'Content-Type': 'application/json',
 }
 
@@ -29,7 +29,9 @@ async function mcpJson (response: Response): Promise<any> {
   const ctype = response.headers.get('content-type') ?? ''
   if (ctype.includes('text/event-stream')) {
     const line = text.split('\n').find(l => l.startsWith('data: '))
-    if (!line) throw new Error(`no SSE data: ${text}`)
+    if (!line) {
+      throw new Error(`no SSE data: ${text}`)
+    }
     return JSON.parse(line.slice(6))
   }
   return JSON.parse(text)
@@ -356,8 +358,11 @@ describe('http origin validation', () => {
 
       expect(response.status).not.toBe(403)
     } finally {
-      if (prev === undefined) delete process.env.MCP_SERVER_URL
-      else process.env.MCP_SERVER_URL = prev
+      if (prev === undefined) {
+        delete process.env.MCP_SERVER_URL
+      } else {
+        process.env.MCP_SERVER_URL = prev
+      }
     }
   })
 
