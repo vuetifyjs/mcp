@@ -42,7 +42,9 @@ export const VUETIFY0_COMPOSABLES = {
     name: 'Forms',
     description: 'Form handling and validation',
     composables: {
+      createCalendar: 'Gregorian month grid with single and range selection. Days outside min and max are disabled, and a list or a predicate can disable individual days.',
       createCombobox: 'Combobox state management with filtering, selection, and keyboard navigation',
+      createDatePicker: 'Picker chrome around a month grid: a text field, open state, and named presets. The grid itself is createCalendar.',
       createForm: 'Form state management and validation',
       createInput: 'Input state management with focus, validation, and accessibility',
       createNumberField: 'Number field state with increment/decrement, step, and min/max constraints',
@@ -50,6 +52,7 @@ export const VUETIFY0_COMPOSABLES = {
       createOtp: 'Fixed-length one-time-password or verification-code value with pattern-gated entry and completion detection.',
       createRating: 'Rating state management with hover preview and half-star support',
       createSlider: 'Slider state management: value math, step snapping, percentage conversion, and multi-thumb support',
+      createTimePicker: 'Segmented time value with hour, minute, and second fields, 12/24-hour modes, meridiem handling, step snapping, and min/max bounds.',
       createValidation: 'Per-input validation built on createGroup',
     },
   },
@@ -61,6 +64,7 @@ export const VUETIFY0_COMPOSABLES = {
       useDelay: 'Schedule open and close transitions with start, stop, pause, and resume controls and a reactive view of the pending delay.',
       useDragDrop: 'Headless drag-and-drop primitive. Owns two registries — draggables and zones — plus the active-drag state.',
       useEventListener: 'Event listener management with auto-cleanup',
+      useFocusTrap: 'Confines Tab and Shift+Tab to a root element, focuses into it on activate, and restores the previously focused element on deactivate.',
       useHotkey: 'Keyboard hotkey/shortcut handling',
       useImage: 'Tracks image loading state as a reactive state machine with idle, loading, loaded, and error states.',
       useIntersectionObserver: 'Detect element visibility changes',
@@ -74,6 +78,7 @@ export const VUETIFY0_COMPOSABLES = {
       useRovingFocus: 'Roving tabindex for keyboard navigation within composite widgets',
       useTimer: 'Reactive timer with pause/resume support',
       useToggleScope: 'Conditionally manages an effect scope based on a reactive boolean',
+      useTypeahead: 'Prefix-matches typed characters against a list, accumulates them for one second, and cycles on a repeated letter.',
       useVirtualFocus: 'Virtual focus via aria-activedescendant for keyboard navigation',
     },
   },
@@ -96,6 +101,7 @@ export const VUETIFY0_COMPOSABLES = {
       useStorage: 'Storage abstraction (localStorage/sessionStorage)',
       useTheme: 'Theme switching and CSS variable management',
       useTooltip: 'Shares tooltip open/close/skip delay defaults across a region, so nearby tooltips open instantly once one is already open.',
+      useTour: 'Headless guided-tour sequencer: step collection, activator registry, form-gated navigation, programmatic activate/deactivate, and per-step enter/leave/completed handlers plus events. Built on `createStep`, `createRegistry`, and `createForm`.',
     },
   },
   data: {
@@ -141,6 +147,7 @@ export const VUETIFY0_COMPOSABLES = {
 } as const
 
 export const VUETIFY0_COMPONENTS = {
+  Alert: 'Inline status message with ARIA live-region semantics. Use role=alert for urgent messages, role=status for informational.',
   AlertDialog: 'Modal confirmation dialog requiring user acknowledgment before proceeding',
   AspectRatio: 'Reserves a box with a fixed width-to-height ratio using CSS `aspect-ratio`.',
   Atom: 'Base element wrapper component',
@@ -151,14 +158,21 @@ export const VUETIFY0_COMPONENTS = {
   Checkbox: 'Checkbox with tri-state and group support',
   Collapsible: 'Animated expand/collapse container for showing and hiding content',
   Combobox: 'Filterable dropdown with text input for searching and selecting options',
+  DataGrid: 'Headless data grid compound with column layout, cell editing, row ordering, and row spanning. Built on createDataGrid.',
+  DataTable: 'Headless compound component for rendering tabular data with sorting, pagination, selection, and expansion support.',
+  DatePicker: 'Headless month grid for choosing one day. The value is a YYYY-MM-DD string.',
+  DateRangePicker: 'Headless month grid for choosing a start and an end. The value is { start, end }.',
   Dialog: 'Modal dialog component',
   ExpansionPanel: 'Expandable panel component',
   Form: 'Coordinates validation across fields with submit/reset handling',
   Group: 'Component grouping/container',
   Image: 'Image component with lazy loading, aspect ratio, and placeholder support',
   Input: 'Text input control with validation, error messages, and help text',
+  Kanban: 'Headless board of movable items in columns, with v-model per column, pointer drag, keyboard pick-up and move, and live-region announcements. Built on createKanban.',
   Locale: 'Scoped locale provider for internationalization within a component subtree',
+  Menu: 'A headless menu for a button, a right-click, or a menubar, including submenus.',
   NumberField: 'Numeric input with increment/decrement controls and min/max constraints',
+  Otp: 'Headless one-time-password / verification-code input with auto-advance, backspace-back navigation, and paste distribution across boxes.',
   Overflow: 'Container that detects and manages content overflow',
   Pagination: 'Pagination controls with Root, Item, Ellipsis, First, Last, Next, Prev sub-components',
   Popover: 'Popover overlay component',
@@ -168,6 +182,7 @@ export const VUETIFY0_COMPONENTS = {
   Radio: 'Radio button component',
   Rating: 'Star rating input with hover preview and fractional value support',
   Scrim: 'Overlay backdrop component for modals and dialogs',
+  ScrollArea: 'Native scrolling with custom, styleable scrollbars that can show on hover, while scrolling, or always.',
   Select: 'Dropdown selection with virtual focus, popover content, and keyboard navigation',
   Selection: 'Selection handling component',
   Single: 'Single item component',
@@ -178,9 +193,12 @@ export const VUETIFY0_COMPONENTS = {
   Switch: 'Toggle control with group support, tri-state, and form integration',
   Tabs: 'Tabbed interface component',
   Theme: 'Scoped theme provider for applying theme context to component subtrees',
+  TimePicker: 'Segmented hour, minute, and optional second spinbuttons. A meridiem control appears in 12-hour mode, and a named field submits the 24-hour value.',
   Toggle: 'Pressable toggle button with on/off state management',
   Tooltip: 'Informational popup that appears on hover or focus',
+  Tour: 'Headless guided-tour compound: per-step Root context, activator registry, portaled content with CSS-anchor positioning, SVG highlight cutout, and keyboard chrome on top of createTour.',
   Treeview: 'Hierarchical tree with expand/collapse, multi-selection, and keyboard navigation',
+  Virtualizer: 'Headless virtualized list that renders only the items within (and slightly beyond) the visible viewport.',
 } as const
 
 export const VUETIFY0_EXPORTS = {
@@ -314,6 +332,17 @@ export const VUETIFY0_EXPORTS = {
       'adapters/v0': 'Built-in v0 permissions adapter',
     },
   },
+  popover: {
+    name: 'Popover',
+    path: '@vuetify/v0/popover',
+    description: 'Popover behavior with a pluggable positioning adapter. The Floating UI adapter is a separate subpath and needs the @floating-ui/dom peer.',
+    exports: {
+      usePopover: 'Popover composable',
+      V0PopoverAdapter: 'Built-in adapter using CSS anchor positioning',
+      PopoverAdapter: 'Base class for a custom positioning adapter',
+      'adapters/floating-ui': 'Floating UI positioning adapter (FloatingUIPopoverAdapter)',
+    },
+  },
   rules: {
     name: 'Rules',
     path: '@vuetify/v0/rules',
@@ -333,6 +362,7 @@ export const VUETIFY0_EXPORTS = {
     path: '@vuetify/v0/theme',
     description: 'Theme system with CSS variable management and pluggable adapters',
     exports: {
+      'adapters/unhead': 'Unhead theme adapter (V0UnheadThemeAdapter). Applies the active theme through @unhead/vue.',
       'adapters/v0': 'Built-in v0 theme adapter',
     },
   },
@@ -347,6 +377,21 @@ export const VUETIFY0_EXPORTS = {
 export type Vuetify0Category = keyof typeof VUETIFY0_COMPOSABLES
 export type Vuetify0Component = keyof typeof VUETIFY0_COMPONENTS
 export type Vuetify0Export = keyof typeof VUETIFY0_EXPORTS
+
+/** Published @vuetify/v0 release this inventory was checked against. */
+export const VUETIFY0_RELEASE = '1.5.0'
+
+export function vuetify0InventorySize () {
+  const composables = Object.values(VUETIFY0_COMPOSABLES).reduce((sum, category) => {
+    return sum + Object.keys(category.composables).length
+  }, 0)
+
+  return {
+    categories: Object.keys(VUETIFY0_COMPOSABLES),
+    components: Object.keys(VUETIFY0_COMPONENTS).length,
+    composables,
+  }
+}
 
 function text (value: string) {
   return { content: [{ type: 'text' as const, text: value }] }
@@ -391,7 +436,9 @@ export function createVuetify0Service () {
         })
         .join('\n\n')
 
-      return text(`# @vuetify/v0 Composables\n\nVuetify0 provides 71 tree-shakeable composables organized into 10 categories:\n\n${categories}\n\n**Note**: Vuetify0 is currently in pre-release. Features may not function as expected.\n\n**Documentation**: https://0.vuetifyjs.com/composables`)
+      const size = vuetify0InventorySize()
+
+      return text(`# @vuetify/v0 Composables\n\nVuetify0 ${VUETIFY0_RELEASE} provides ${size.composables} tree-shakeable composables organized into ${size.categories.length} categories:\n\n${categories}\n\n**Note**: Current release is ${VUETIFY0_RELEASE}. Each entry is stable or preview; its docs page records the maturity.\n\n**Documentation**: https://0.vuetifyjs.com/composables`)
     },
 
     getComponentList: async () => {
@@ -399,7 +446,9 @@ export function createVuetify0Service () {
         .map(([name, description]) => `- **${name}**: ${description}`)
         .join('\n')
 
-      return text(`# @vuetify/v0 Components\n\nVuetify0 provides 40 headless components (unstyled, logic-only building blocks):\n\n${components}\n\n**Note**: These are headless components - they provide only logic and state without imposed styling.\n\n**Documentation**: https://0.vuetifyjs.com/components`)
+      const size = vuetify0InventorySize()
+
+      return text(`# @vuetify/v0 Components\n\nVuetify0 ${VUETIFY0_RELEASE} provides ${size.components} headless components (unstyled, logic-only building blocks):\n\n${components}\n\n**Note**: These are headless components - they provide only logic and state without imposed styling.\n\n**Documentation**: https://0.vuetifyjs.com/components`)
     },
 
     getComposableGuide: async ({ category, name }: { category: Vuetify0Category, name: string }) => {

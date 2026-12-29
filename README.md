@@ -306,7 +306,7 @@ The Vuetify MCP server provides a comprehensive set of tools to enhance your dev
 
 ### API Tools
 
-- `get_vuetify_api_by_version`: Download and cache Vuetify API types by version. Supports all major Vuetify versions (2.x and 3.x).
+- `get_vuetify_api_by_version`: Download and cache Vuetify API types by version. Supports all major Vuetify versions (2.x, 3.x, and 4.x).
 - `get_component_api_by_version`: Return the API list for a specific Vuetify component, including props, events, slots, and exposed methods.
 - `get_directive_api_by_version`: Return the API information for a specific Vuetify directive (e.g., `v-ripple`, `v-scroll`). Includes directive description, arguments, default values, and source reference.
 
@@ -334,8 +334,13 @@ Prompt: `upgrade-v2-to-v3`.
 
 ### Upgrade (v3 → v4)
 
-- `get_upgrade_guide`: Use `version: "v3"`.
-- `get_v4_breaking_changes`: Filterable Vuetify 4 breaking changes.
+Start with `get_upgrade_plan`, then `get_upgrade_rules`. Emit findings with `get_migration_receipt_schema`.
+
+- `get_upgrade_plan`: Multi-hop plan (v2→v4 becomes v2→v3→v4), effort, and a rule index.
+- `get_upgrade_rules`: Detect patterns, replacements, codemod hints, and revert snippets.
+- `get_migration_receipt_schema`: Shape agents emit after scanning.
+- `get_upgrade_guide`: Raw markdown. Use `version: "v3"`.
+- `get_v4_breaking_changes`: Deprecated prose catalog. Prefer `get_upgrade_rules` with `from: "v3"` and `to: "v4"`.
 
 ### Vuetify0 (@vuetify/v0) Tools
 
@@ -343,8 +348,8 @@ Support for @vuetify/v0, a headless meta-framework providing unstyled components
 
 - `get_vuetify0_installation_guide`: Get installation and usage instructions for @vuetify/v0 from GitHub.
 - `get_vuetify0_package_guide`: Get package-specific documentation for @vuetify/v0.
-- `get_vuetify0_composable_list`: List all 71 composables organized by category (foundation, registration, selection, forms, system, plugins, data, reactivity, transformers).
-- `get_vuetify0_component_list`: List all 40 headless components available in @vuetify/v0.
+- `get_vuetify0_composable_list`: List all 77 composables organized by category (foundation, registration, selection, forms, system, plugins, data, semantic, reactivity, transformers).
+- `get_vuetify0_component_list`: List all 52 headless components available in @vuetify/v0.
 - `get_vuetify0_composable_guide`: Get detailed documentation and source code for specific composables.
 - `get_vuetify0_component_guide`: Get detailed documentation and source code for specific components.
 

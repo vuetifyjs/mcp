@@ -14,7 +14,7 @@ import { createV3UpgradeService } from '#services/v3-upgrade'
 import { createMigrationService } from '#services/migrations'
 import { KNOWN_VERSIONS } from '../data/migrations/index.js'
 import type { MigrationCategory } from '../data/migrations/schema.js'
-import { createVuetify0Service, VUETIFY0_COMPOSABLES, VUETIFY0_COMPONENTS } from '#services/vuetify0'
+import { createVuetify0Service, vuetify0InventorySize, VUETIFY0_COMPOSABLES, VUETIFY0_COMPONENTS } from '#services/vuetify0'
 import type { Vuetify0Category, Vuetify0Component } from '#services/vuetify0'
 
 const MIGRATION_CATEGORIES: MigrationCategory[] = [
@@ -40,7 +40,7 @@ export async function registerDocumentationTools (server: McpServer) {
   const migrations = createMigrationService()
   const vuetify0 = createVuetify0Service()
 
-  // Vuetify 3 (vuetify) Tools
+  // Vuetify tools
   server.tool(
     'get_installation_guide',
     'Get detailed information about how to install Vuetify in a variety of environments.',
@@ -262,9 +262,11 @@ export async function registerDocumentationTools (server: McpServer) {
     vuetify0.getPackageGuide,
   )
 
+  const inventory = vuetify0InventorySize()
+
   server.tool(
     'get_vuetify0_composable_list',
-    'Get a comprehensive list of all 71 composables available in @vuetify/v0, organized by category (foundation, registration, selection, forms, system, plugins, data, reactivity, transformers).',
+    `Get a comprehensive list of all ${inventory.composables} composables available in @vuetify/v0, organized by category (${inventory.categories.join(', ')}).`,
     {
       title: 'Get Vuetify0 composable list',
       readOnlyHint: true,
@@ -274,7 +276,7 @@ export async function registerDocumentationTools (server: McpServer) {
 
   server.tool(
     'get_vuetify0_component_list',
-    'Get a list of all 40 headless components available in @vuetify/v0.',
+    `Get a list of all ${inventory.components} headless components available in @vuetify/v0.`,
     {
       title: 'Get Vuetify0 component list',
       readOnlyHint: true,

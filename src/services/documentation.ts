@@ -5,6 +5,10 @@
  */
 import octokit from '#plugins/octokit'
 
+/** npm dist-tags checked 2026-12-28. CDN URLs use the `@4` / `@3` ranges so they keep tracking these lines. */
+const VUETIFY_RELEASE = '4.4.2'
+const VUE_RELEASE = '3.5.48'
+
 const VUETIFY_DEPENDENCIES = 'vue vuetify @mdi/font'
 const VITE_DEPENDENCIES = 'vite @vitejs/plugin-vue vite-plugin-vuetify unplugin-fonts'
 
@@ -248,13 +252,13 @@ export const INSTALLATION_PLATFORMS = {
     description: 'Installation guide for using Vuetify via CDN.',
     markdown: `
       # CDN Installation
-      To use Vuetify via CDN, include the following links in your HTML file:
+      Use the latest Vuetify 4 build from jsDelivr. \`vuetify@4\` and \`vue@3\` track the current 4.x and 3.x releases (${VUETIFY_RELEASE} and ${VUE_RELEASE} as of 2026-12-28). The script file is \`vuetify.min.js\`.
       \`\`\`html
-      <link href="https://cdn.jsdelivr.net/npm/vuetify@3.0.0/dist/vuetify.min.css" rel="stylesheet">
-      <link href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css" rel="stylesheet">
-      <link href="https://fonts.bunny.net/css?family=roboto:100,300,400,500,700,900" rel="stylesheet" />
-      <script src="https://cdn.jsdelivr.net/npm/vue@3.0.0/dist/vue.global.js"></script>
-      <script src="https://cdn.jsdelivr.net/npm/vuetify@3.0.0/dist/vuetify.js"></script>
+      <link href="https://cdn.jsdelivr.net/npm/vuetify@4/dist/vuetify.min.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css" rel="stylesheet">
+      <link href="https://fonts.bunny.net/css?family=roboto:400,500,700" rel="stylesheet" />
+      <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/vuetify@4/dist/vuetify.min.js"></script>
       \`\`\`
       Then, initialize Vuetify in your JavaScript:
       \`\`\`js
@@ -272,17 +276,17 @@ export const INSTALLATION_PLATFORMS = {
     description: 'Installation guide for using Vuetify via CDN with ES Modules.',
     markdown: `
       # CDN ES Module Installation
-      To use Vuetify via CDN with ES Modules, include the following links in your HTML file:
+      Import map builds use \`vuetify.esm.js\`, not \`vuetify.min.js\`. \`vuetify@4\` and \`vue@3\` track the current releases (${VUETIFY_RELEASE} and ${VUE_RELEASE} as of 2026-12-28).
       \`\`\`html
-      <link href="https://cdn.jsdelivr.net/npm/vuetify@3.0.0/dist/vuetify.min.css" rel="stylesheet">
-      <link href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css" rel="stylesheet">
-      <link href="https://fonts.bunny.net/css?family=roboto:100,300,400,500,700,900" rel="stylesheet" />
+      <link href="https://cdn.jsdelivr.net/npm/vuetify@4/dist/vuetify.min.css" rel="stylesheet">
+      <link href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css" rel="stylesheet">
+      <link href="https://fonts.bunny.net/css?family=roboto:400,500,700" rel="stylesheet" />
 
       <script type="importmap">
       {
         "imports": {
-          "vue": "https://cdn.jsdelivr.net/npm/vue@3.0.0/dist/vue.esm-browser.js",
-          "vuetify": "https://cdn.jsdelivr.net/npm/vuetify@3.0.0/dist/vuetify.esm.js"
+          "vue": "https://cdn.jsdelivr.net/npm/vue@3/dist/vue.esm-browser.js",
+          "vuetify": "https://cdn.jsdelivr.net/npm/vuetify@4/dist/vuetify.esm.js"
         }
       }
       </script>
@@ -351,51 +355,25 @@ export const INSTALLATION_PLATFORMS = {
       \`\`\`
 
       # Usage Example
-      \`\`\`vue [src/components/Example.vue]
-      <script setup lang="ts">
+      \`\`\`ts
       import { createSelection } from '@vuetify/v0'
 
-      const selection = createSelection({
-        mandatory: true,
-        multiple: true
-      })
+      const selection = createSelection({ mandatory: true })
 
-      // Register items with the selection
       selection.onboard([
         { id: 'item-1', value: 'Item 1' },
         { id: 'item-2', value: 'Item 2', disabled: true },
         { id: 'item-3', value: 'Item 3' },
       ])
 
-      // Select items
       selection.select('item-1')
       selection.select('item-3')
-      </script>
-
-      <template>
-        <div>
-          <p>Selected: {{ selection.selectedIds.size }}</p>
-          <button
-            v-for="ticket in selection.tickets.value"
-            :key="ticket.id"
-            @click="ticket.toggle()"
-            :class="{ selected: ticket.isSelected }"
-            :disabled="ticket.disabled"
-          >
-            {{ ticket.value }}
-          </button>
-        </div>
-      </template>
       \`\`\`
 
-      # Available Composables
-      - Foundation: createContext, createTrinity, createPlugin
-      - Registration: useRegistry, useProxyRegistry, useQueue, useTimeline, useTokens
-      - Selection: createSelection, useSelection, createGroup, useGroup, createSingle, useSingle, createStep, useStep, useFilter
-      - Forms: useForm, useProxyModel
-      - System: useEventListener, useIntersectionObserver, useKeydown, useMutationObserver, useResizeObserver
-      - Plugins: useBreakpoints, useFeatures, useHydration, useLocale, useLogger, usePermissions, useStorage, useTheme
-      - Transformers: toArray, toReactive
+      # Surface
+      @vuetify/v0 1.5.0 ships the composables and headless components from get_vuetify0_composable_list and get_vuetify0_component_list.
+      Import them from \`@vuetify/v0\`, or from \`@vuetify/v0/composables\` and \`@vuetify/v0/components\`.
+      Feature modules (date, popover, theme, locale, and the rest) are on \`@vuetify/v0/<name>\`.
 
       # Documentation
       - Website: https://0.vuetifyjs.com/
@@ -450,6 +428,7 @@ export const UPGRADE_FROM_VERSIONS = {
     path: 'packages/docs/src/pages/en/getting-started/upgrade-guide.md',
     markdown: `
       # Dependencies
+      Current Vuetify 4 release is ${VUETIFY_RELEASE}. This range installs the latest 4.x.
       \`\`\`bash
       [npm|pnpm|yarn|bun] install vuetify@^4.0.0
       \`\`\`
@@ -726,6 +705,10 @@ export function createDocumentationService () {
         text = `${SSR_NOTE}\n${text}`
       }
 
+      if (platform !== 'vuetify0') {
+        text = `Current Vuetify release is ${VUETIFY_RELEASE}. This guide installs Vuetify 4. A Vuetify 2 app should use get_v3_upgrade_playbook and target 3.13 LTS instead.\n${text}`
+      }
+
       return {
         content: [
           {
@@ -759,7 +742,7 @@ export function createDocumentationService () {
         content: [
           {
             type: 'text',
-            text: 'Available Vuetify 3 features:\n\n' + Object.entries(AVAILABLE_FEATURES)
+            text: 'Available Vuetify features:\n\n' + Object.entries(AVAILABLE_FEATURES)
               .map(([feature, description]) => `${feature}: ${description}`)
               .join('\n'),
           } as const,
