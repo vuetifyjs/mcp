@@ -118,8 +118,8 @@ describe('catalog content', () => {
 
   it('select header/divider items use type, not item-props', () => {
     const header = V3_BREAKING_CHANGES['v-select'].changes.find(c => c.title.includes('header'))
-    expect(header?.description).toContain("type: 'subheader'")
-    expect(header?.description).toContain("type: 'divider'")
+    expect(header?.description).toContain('type: \'subheader\'')
+    expect(header?.description).toContain('type: \'divider\'')
     expect(header?.description).toContain('itemType')
     expect(header?.migration).toMatch(/not use `item-props`/)
     const flags = V3_BREAKING_CHANGES['v-select'].changes.find(c => c.title.includes('item-props'))
@@ -162,15 +162,15 @@ describe('catalog content', () => {
     const change = V3_BREAKING_CHANGES['v-date-picker'].changes.find(c => c.title.includes('Locale'))
     expect(change?.description).toContain('dayOfMonth')
     expect(change?.description).toContain('createVuetify({ locale })')
-    expect(change?.migration).toContain("formats['day-format']")
-    expect(change?.migration).toContain("date.locale: 'fr'")
+    expect(change?.migration).toContain('formats[\'day-format\']')
+    expect(change?.migration).toContain('date.locale: \'fr\'')
     expect(change?.migration).toMatch(/not `date\.locale/)
   })
 
   it('list selected is an array', () => {
     const change = V3_BREAKING_CHANGES['v-list'].changes.find(c => c.title.includes('v-list-item-group'))
     expect(change?.description).toMatch(/always an array/)
-    expect(change?.migration).toContain("['a']")
+    expect(change?.migration).toContain('[\'a\']')
     expect(change?.migration).toContain('select-strategy')
   })
 
