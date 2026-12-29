@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.3] - 2026-12-29
+
+### Changed
+
+- Sync the v0 inventory to 1.5.0 (77 composables, 52 components) and the install guides to Vuetify 4.4.2. v3→v4 rules add the CSS reset, theme alpha, and date-picker range (#56)
+- Bump MCP SDK 1.30.0 → 1.32.3, octokit 5.0.5 → 5.0.7, zod 3.25.56 → 3.25.76, dotenv 16.5.0 → 16.6.1, and path-to-regexp 8.2.0 → 8.4.2 (#53, #57)
+- Pin Node.js to 22.23.4 (#54)
+
 ## [0.12.2] - 2026-10-14
 
 ### Added
@@ -71,6 +79,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Basic Model Context Protocol server for Vuetify assistance
 - CLI tool for easy setup and configuration
 
+[0.12.3]: https://github.com/vuetifyjs/mcp/compare/v0.12.2...v0.12.3
 [0.12.2]: https://github.com/vuetifyjs/mcp/compare/v0.12.1...v0.12.2
 [0.12.1]: https://github.com/vuetifyjs/mcp/compare/v0.12.0...v0.12.1
 [0.1.1]: https://github.com/vuetifyjs/mcp/compare/v0.1.0...v0.1.1

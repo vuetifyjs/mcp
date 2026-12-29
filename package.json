@@ -1,6 +1,6 @@
 {
   "name": "@vuetify/mcp",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "description": "Model Context Protocol server for Vuetify assistance",
   "mcpName": "com.vuetifyjs/mcp",
   "bin": "bin/cli.js",
