@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 
 import { ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
@@ -11,7 +11,13 @@ export async function registerApiResources (server: McpServer) {
     'get_api',
     new ResourceTemplate('vuetify://api@{version}.json', {
       list: async () => {
-        const versions = readdirSync(getApiCacheDirRoot(), { withFileTypes: true })
+        const root = getApiCacheDirRoot()
+
+        if (!existsSync(root)) {
+          return { resources: [] }
+        }
+
+        const versions = readdirSync(root, { withFileTypes: true })
           .filter(dirent => dirent.isDirectory())
           .map(dirent => dirent.name)
 
